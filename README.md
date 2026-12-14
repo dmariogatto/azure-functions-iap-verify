@@ -15,16 +15,17 @@ Uses the [Google Android Publisher](https://www.nuget.org/packages/Google.Apis.A
 
 ## App Settings
 
-| Setting                     | Type/Format              | Description                                                                                                                           |
-|-----------------------------|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| GraceDays                   | INT                      | Number of days to allow an expired/cancelled IAP to remain valid                                                                      |
-| Google:Account              | STRING                   | Google Service Account User                                                                                                           |
-| Google:KeyBase64            | B64_STRING               | Base64 encoded P8 key for service account                                                                                             |
-| AppleSecret:Master          | STRING                   | Master secret for `verifyReceipt` endpoint, fall back when no app specific secret found                                               |
-| AppleSecret:AppSpecific     | {BUNDLE_ID}:{SECRET},... | App specific secrets for `verifyReceipt` endpoint  Comma separated dictionary, key (BundleId) and value (secret) separated by a Colon |
-| AppleStore:IssuerId         | GUID                     | JWT Issuer ID for StoreKit Server API                                                                                                 |
-| AppleStore:KeyId            | STRING                   | JWT Key ID for StoreKit Server API                                                                                                    |
-| AppleStore:PrivateKeyBase64 | B64_STRING               | Base64 encoded P8 key for signing JWT for StoreKit API                                                                                |
+| Setting                      | Type/Format              | Description                                                                                                                           |
+|------------------------------|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| GraceDays                    | INT                      | Number of days to allow an expired/cancelled IAP to remain valid                                                                      |
+| Google:Account               | STRING                   | Google Service Account User                                                                                                           |
+| Google:KeyBase64             | B64_STRING               | Base64 encoded P8 key for service account                                                                                             |
+| AppleSecret:Master           | STRING                   | Master secret for `verifyReceipt` endpoint, fall back when no app specific secret found                                               |
+| AppleSecret:AppSpecific      | {BUNDLE_ID}:{SECRET},... | App specific secrets for `verifyReceipt` endpoint  Comma separated dictionary, key (BundleId) and value (secret) separated by a Colon |
+| AppleStore:AppleRootG3Base64 | B64_STRING               | Base64 encoded CER to validate signed receipts from Apple (G3 root from [Apple PKI](https://www.apple.com/certificateauthority/))     |
+| AppleStore:IssuerId          | GUID                     | JWT Issuer ID for StoreKit Server API                                                                                                 |
+| AppleStore:KeyId             | STRING                   | JWT Key ID for StoreKit Server API                                                                                                    |
+| AppleStore:PrivateKeyBase64  | B64_STRING               | Base64 encoded P8 key for signing JWT for StoreKit API                                                                                |
 
 ## Resources
 

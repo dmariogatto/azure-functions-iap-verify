@@ -6,6 +6,8 @@ namespace Iap.Verify.Models
     {
         public const string AppleStoreKey = "AppleStore";
 
+        public string AppleRootG3Base64 { get; set; }
+
         public string IssuerId { get; set; }
         public string KeyId { get; set; }
 

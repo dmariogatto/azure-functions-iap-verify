@@ -5,9 +5,6 @@ using Google.Apis.Services;
 using Iap.Verify.Models;
 using Iap.Verify.Tables;
 using Microsoft.Azure.Functions.Worker.OpenTelemetry;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -17,12 +14,15 @@ var host = new HostBuilder()
     .ConfigureFunctionsWebApplication()
     .ConfigureServices(services =>
     {
-        services.AddOpenTelemetry()
-            .UseFunctionsWorkerDefaults()
-            .UseAzureMonitorExporter(options =>
-            {
-                options.EnableLiveMetrics = false;
-            });
+        if (!string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("APPLICATIONINSIGHTS_CONNECTION_STRING")))
+        {
+            services.AddOpenTelemetry()
+                .UseFunctionsWorkerDefaults()
+                .UseAzureMonitorExporter(options =>
+                {
+                    options.EnableLiveMetrics = false;
+                });
+        }
 
         services.Configure<JsonOptions>(options =>
         {
